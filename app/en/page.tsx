@@ -5,6 +5,7 @@ import { Section, Container, PillHeading } from "@/components/Section";
 import { ButtonLink, Arrow, Chevron } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { LogoMarquee } from "@/components/LogoMarquee";
+import { SectionBackdrop } from "@/components/SectionBackdrop";
 import { TECH_AXES_EN } from "@/lib/tech-en";
 import { SITE } from "@/lib/site";
 
@@ -46,6 +47,10 @@ export default function HomePageEn() {
 
         ⚠️ 안쪽 섹터들은 배경색을 갖지 않는다. 하나라도 칠하면 그 구간에서
            이 배경이 가려진다.
+
+        ⚠️ -scale-x-100 — 원본은 밝은 결이 왼쪽에 몰려 있다. 좌우를 뒤집어
+           밝은 쪽을 오른쪽으로 보낸다. object-position 으로는 안 된다 —
+           그건 어느 부분을 잘라 쓸지만 정할 뿐, 좌우를 바꾸지는 못한다.
       */}
       <div className="relative isolate overflow-hidden bg-ink-950">
         <Image
@@ -54,7 +59,7 @@ export default function HomePageEn() {
           fill
           quality={88}
           sizes="100vw"
-          className="pointer-events-none -z-10 object-cover"
+          className="pointer-events-none -z-10 -scale-x-100 object-cover"
         />
         {/*
           가독성 스크림 — 사진 평균 밝기가 39/255 로 낮지만 밝은 결이 지나가는
@@ -174,7 +179,7 @@ retail, healthcare and wearables with AI agents.`}
               href="/en/business"
               tone="dark"
               variant="primary"
-              className="!rounded-full !border-2 !border-white/30 !bg-gradient-to-b !from-[#22242c] !via-[#111318] !to-[#050609] !text-white transition-[filter] hover:!brightness-125"
+              className="!rounded-full !border-2 !border-white !bg-white !text-ink-950 transition-colors hover:!bg-navy-100"
             >
               Explore Services <Arrow />
             </ButtonLink>
@@ -182,7 +187,7 @@ retail, healthcare and wearables with AI agents.`}
               href="/contact"
               tone="dark"
               variant="primary"
-              className="!rounded-full !border-2 !border-white/30 !bg-gradient-to-b !from-[#22242c] !via-[#111318] !to-[#050609] !text-white transition-[filter] hover:!brightness-125"
+              className="!rounded-full !border-2 !border-white !bg-white !text-ink-950 transition-colors hover:!bg-navy-100"
             >
               Talk to Us <Arrow />
             </ButtonLink>
@@ -215,6 +220,8 @@ retail, healthcare and wearables with AI agents.`}
 function CompanyDefinition() {
   return (
     <section className="on-navy relative py-16 text-paper md:py-40">
+      {/* 이 섹터만 밝은 결을 오른쪽에 둔다 — 아래 Business 와 좌우가 번갈아 온다 */}
+      <SectionBackdrop light="right" />
       <Container>
       <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2 md:gap-24">
         {/* 왼쪽 텍스트 영역 */}
@@ -314,9 +321,12 @@ const BUSINESS_CARDS = [
 function BusinessGrid() {
   return (
     <section
-      className="on-navy relative pt-16 pb-0 text-white md:pt-40 md:pb-0"
+      className="on-navy relative py-16 text-white md:py-40"
       id="business"
     >
+      {/* 이 섹터만 밝은 결을 왼쪽에 둔다 — 위아래 섹터와 좌우가 번갈아 온다 */}
+      <SectionBackdrop light="left" />
+
       <Container>
         <PillHeading
           eyebrow="Business"
@@ -421,7 +431,7 @@ function BusinessGrid() {
 function ProcessSteps() {
   return (
     <section
-      className="relative overflow-hidden pt-0 pb-16 text-white md:pt-0 md:pb-40"
+      className="relative overflow-hidden py-16 text-white md:py-40"
       id="process-steps"
     >
       <Container>
@@ -430,39 +440,29 @@ function ProcessSteps() {
           description="What we prove at one site becomes the starting point for the next."
           descriptionClassName="text-[26px] font-medium text-white"
         />
-        {/* 유리에 비칠 빛 — 이게 없으면 카드 윗부분이 빈칸으로 보인다 */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/3 h-[520px] bg-[radial-gradient(60%_50%_at_50%_50%,rgba(74,146,229,0.22)_0%,rgba(30,58,138,0.1)_45%,transparent_75%)]"
-        />
-
         <div className="relative mx-auto mt-10 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {TECH_AXES_EN.map((axis, index) => (
             <div
               key={axis.key}
               className="group relative flex min-h-[380px] w-full flex-col px-6 pt-16 pb-20 text-center"
             >
-              {/* === BACKGROUND AND BORDER LAYER === */}
-              <div className="absolute inset-0 z-0 drop-shadow-[0_0_8px_rgba(74,146,229,0.2)] transition-all duration-500 group-hover:drop-shadow-[0_0_30px_rgba(74,146,229,0.5)]">
-                {/* 1. 메인 카드 (밑이 잘리지 않은 완전한 둥근 사각형) */}
-                <div className="step-card-surface absolute inset-0 rounded-[28px] border border-slate-600">
-                  <div className="absolute inset-x-12 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#4A92E5] to-transparent blur-[2px]" />
-                </div>
+              {/*
+                === BACKGROUND AND BORDER LAYER ===
 
-                {/*
-                  2. 테두리 지우개 — 카드 바닥의 직선 테두리 중 아치가 열리는
-                  78px 구간만 덮는다. 아치 안쪽과 같은 색이어야 두 조각이
-                  한 덩어리로 읽힌다.
-                */}
-                <div className="absolute bottom-0 left-1/2 z-10 h-[2px] w-[78px] -translate-x-1/2 bg-ink-950" />
+                카드 — 색으로 채우지 않는 투명한 판. 뒤의 공용 배경 사진이
+                판을 통해 흐릿하게 비친다 (표면 정의는 globals.css).
 
-                {/* 3. 상단 아치 — 카드에서 파낸 자리. 구슬이 여기 앉는다 */}
-                <div className="absolute bottom-0 left-1/2 z-20 h-10 w-20 -translate-x-1/2 rounded-t-[40px] border-x border-t border-slate-600 bg-ink-950" />
+                ⚠️ 이 판을 filter(drop-shadow)가 걸린 요소 안에 넣지 말 것.
+                   backdrop-filter 가 죽어 판이 사라지고 테두리만 남는다.
+                ⚠️ 바닥 아치(카드에서 파낸 자리)는 그 자리를 섹션 배경색으로
+                   메워야 성립하는 기법이라 투명 카드와 함께 쓸 수 없다. 대신
+                   구슬이 바닥 테두리에 걸터앉아 지나가는 테두리를 가린다.
+              */}
+              <div className="step-card-surface absolute inset-0 rounded-[28px] border border-slate-500/70 transition-colors duration-500 group-hover:border-slate-400" />
 
-                {/* 4. 이너 구슬 (구슬 하단은 테두리 없이 자연스럽게 노출) */}
-                <div className="absolute -bottom-8 left-1/2 z-30 flex size-16 -translate-x-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle_at_42%_28%,_#ffffff_0%,_#cfe3ff_16%,_#6aa4f5_42%,_#2a54b8_70%,_#16265f_100%)] text-lg font-bold text-white shadow-[inset_0_0_12px_rgba(56,189,248,0.5)]">
-                  0{index + 1}
-                </div>
+              {/* 구슬 — 바닥 테두리에 걸터앉는다 */}
+              <div className="absolute -bottom-8 left-1/2 z-30 flex size-16 -translate-x-1/2 items-center justify-center step-card-bead rounded-full text-lg font-bold text-white">
+                0{index + 1}
               </div>
 
               {/* === CONTENT LAYER === */}
@@ -528,8 +528,11 @@ function AgentGoalVisual() {
             className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)]"
           />
 
-          {/* 발광 덩어리 바로 아래에 글자를 앉힌다 */}
-          <div className="absolute inset-x-0 top-[43%] px-5 text-center">
+          {/*
+            글자 덩어리 — 발광 덩어리 바로 아래에 통째로 앉힌다.
+            top 한 값만 움직이면 워드마크·문구·칩이 간격을 유지한 채 함께 움직인다.
+          */}
+          <div className="absolute inset-x-0 top-[25%] px-5 text-center">
             <p className="mt-4 text-xl leading-none font-bold tracking-tight text-white md:mt-6 md:text-3xl lg:text-4xl">
               FLUXLABS
             </p>
