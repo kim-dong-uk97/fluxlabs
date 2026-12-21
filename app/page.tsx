@@ -294,7 +294,7 @@ const BUSINESS_CARDS = [
 function BusinessGrid() {
   return (
     <section
-      className="on-navy relative py-16 text-white md:py-40"
+      className="on-navy relative pt-16 pb-8 text-white md:pt-40 md:pb-20"
       id="business"
     >
       {/* 이 섹터만 밝은 결을 왼쪽에 둔다 — 위아래 섹터와 좌우가 번갈아 온다 */}
@@ -406,7 +406,7 @@ function BusinessGrid() {
 
 function ProcessSteps() {
   return (
-    <section className="relative overflow-hidden py-16 text-white md:py-40" id="process-steps">
+    <section className="relative overflow-hidden pt-8 pb-16 text-white md:pt-20 md:pb-40" id="process-steps">
       <Container>
         <PillHeading
           eyebrow="Approach"
